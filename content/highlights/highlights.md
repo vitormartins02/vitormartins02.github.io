@@ -1,6 +1,5 @@
 ### Research Interests
-- Tactile sensing
-- Vision-language-action (VLA) models
+- Robotic foundation models
 - Deformable object manipulation
 - Robot learning & reinforcement learning
 - Human-robot collaboration
