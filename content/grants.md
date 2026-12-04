@@ -1,0 +1,3 @@
+- <span class="grant-year">2026</span> Example: PhD scholarship, funding agency (e.g. FCT).
+- <span class="grant-year">2025</span> Example: best poster award, conference name.
+- <span class="grant-year">2024</span> Example: merit scholarship, Your University.

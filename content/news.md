@@ -1,0 +1,4 @@
+- **[Dec 2026]** Example: our paper *"Paper Title"* was accepted at **ICRA 2027**!
+- **[Sep 2026]** Example: started teaching **Robotics (UC code)** this semester.
+- **[Jun 2026]** Example: presented a poster at **RSS 2026**.
+- **[Jan 2026]** Example: started my PhD at **Your University**.

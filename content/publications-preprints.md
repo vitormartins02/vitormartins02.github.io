@@ -1,0 +1,1 @@
+- **Preprint Title**. <br> **Your Name**, Co-Author A, Advisor B. <br> *arXiv:2612.00000*, 2026. [[arXiv]](https://arxiv.org/)
