@@ -711,6 +711,17 @@
       transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
     }
 
+    .cv-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .cv-buttons .cv-button { margin-top: 0; }
+    .cv-button b { font-weight: 700; }
+    .cv-button svg.cv-logo { width: 16px; height: 16px; }
+
     .cv-button:hover {
       transform: translateY(-1px);
       box-shadow: 0 4px 10px rgba(0,0,0,0.18);
@@ -931,8 +942,7 @@
     <!-- Top navigation -->
     <header class="top-nav">
       <a class="nav-link active" href="index.html">Homepage</a>
-      <a class="nav-link nav-link-lab" href="#timeline">Timeline</a>
-      <a class="nav-link nav-link-xyz" href="https://orcid.org/0009-0004-1385-0984" target="_blank" rel="noopener noreferrer">CV</a>
+      <a class="nav-link nav-link-lab" href="#news">News</a>
     </header>
 
     <!-- HOME PAGE ---------------------------------------------------------->
@@ -975,14 +985,26 @@
               </a>
             </div>
 
-            <a class="cv-button" href="https://orcid.org/0009-0004-1385-0984" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <path d="M7 10l5 5 5-5"></path>
-                <path d="M12 15V3"></path>
-              </svg>
-              Full CV (ORCID)
-            </a>
+            <div class="cv-buttons">
+              <a class="cv-button" href="https://orcid.org/0009-0004-1385-0984" target="_blank" rel="noopener noreferrer" title="CV on ORCID">
+                <svg class="cv-logo" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="11" fill="#A6CE39" stroke="none"></circle>
+                  <rect x="6.6" y="10" width="1.8" height="7.6" fill="#fff" stroke="none"></rect>
+                  <circle cx="7.5" cy="7.3" r="1.15" fill="#fff" stroke="none"></circle>
+                  <path d="M10.6 7.2h3c2.9 0 4.6 2 4.6 5.2s-1.7 5.2-4.6 5.2h-3z" fill="none" stroke="#fff" stroke-width="1.8"></path>
+                </svg>
+                ORCID
+              </a>
+              <a class="cv-button" href="https://www.cienciavitae.pt/portal/en/611F-082B-B468" target="_blank" rel="noopener noreferrer" title="CV on CIÊNCIAVITAE">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <path d="M14 2v6h6"></path>
+                  <path d="M8 13h8"></path>
+                  <path d="M8 17h5"></path>
+                </svg>
+                CIÊNCIA<b>VITAE</b>
+              </a>
+            </div>
             <div class="visitor-pill" data-visitor-counter hidden>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
@@ -1069,7 +1091,7 @@
           </section>
 
           <!-- News --------------------------------------------------------- -->
-          <section class="section">
+          <section class="section" id="news">
             <div class="section-header">
               <span class="section-icon icon-red" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
