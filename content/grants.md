@@ -1,3 +1,5 @@
-- <span class="grant-year">2026</span> Example: PhD scholarship, funding agency (e.g. FCT).
-- <span class="grant-year">2025</span> Example: best poster award, conference name.
-- <span class="grant-year">2024</span> Example: merit scholarship, Your University.
+- <span class="grant-year">2025</span> **FCT PhD Scholarship** (BD), Fundação para a Ciência e a Tecnologia, Portugal.
+- <span class="grant-year">2024</span> **Research Fellowship**, INTEGRATOR project (FCT 2022.15668.MIT), UMinho × MIT × Bosch.
+- <span class="grant-year">2024</span> **Research Fellowship**, FAIR project (FCT 2022.05844.PTDC), UMinho.
+- <span class="grant-year">2019</span> **Academic Merit Award**, Escola Básica e Secundária D. Dinis.
+- <span class="grant-year">2018</span> **Academic Merit Award**, Escola Básica e Secundária D. Dinis.

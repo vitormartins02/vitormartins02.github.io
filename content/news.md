@@ -1,4 +1,6 @@
-- **[Dec 2026]** Example: our paper *"Paper Title"* was accepted at **ICRA 2027**!
-- **[Sep 2026]** Example: started teaching **Robotics (UC code)** this semester.
-- **[Jun 2026]** Example: presented a poster at **RSS 2026**.
-- **[Jan 2026]** Example: started my PhD at **Your University**.
+- **[Sep 2025]** Started my **PhD** at the University of Minho with an **FCT PhD scholarship**, working on tactile sensing, VLAs and deformable object manipulation.
+- **[Apr 2025]** Presented *"Towards a Human-Sensitive Controller"* at **IEEE ICARSC 2025** in Funchal, Portugal.
+- **[Apr 2025]** Our journal paper on a human-sensitive RL controller is out on [arXiv](https://arxiv.org/abs/2504.10102).
+- **[Mar 2025]** Finished my **MSc** in Industrial Electronics and Computers Engineering (dissertation graded 19/20).
+- **[Oct 2024]** Joined the FCT/MIT project **INTEGRATOR** as a research fellow.
+- **[May 2024]** Presented *"An Admittance-based Control Strategy for HRC Task Quality Management"* at **IEEE ICARSC 2024**.

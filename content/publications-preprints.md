@@ -1,1 +1,1 @@
-- **Preprint Title**. <br> **Your Name**, Co-Author A, Advisor B. <br> *arXiv:2612.00000*, 2026. [[arXiv]](https://arxiv.org/)
+- **A Human-Sensitive Controller: Adapting to Human Ergonomics and Physical Constraints via Reinforcement Learning**. <br> **Vítor Martins**, Sara M. Cerqueira, Mercedes Balcells, Elazer R. Edelman, Cristina P. Santos. <br> *arXiv:2504.10102*, 2025. [[arXiv]](https://arxiv.org/abs/2504.10102)

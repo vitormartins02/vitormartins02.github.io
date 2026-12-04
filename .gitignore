@@ -1,0 +1,3 @@
+# Private source documents: never publish (contain personal data)
+*.pdf
+profile_img.jpeg

@@ -1,10 +1,11 @@
 ### Research Interests
-- Robot manipulation
 - Tactile sensing
-- Vision-language-action models
-- Deformable objects
+- Vision-language-action (VLA) models
+- Deformable object manipulation
+- Robot learning & reinforcement learning
+- Human-robot collaboration
 
 ---
 
 ### Open to Collaborations
-Interested in tactile robotics or VLA models? [Email me](mailto:you@example.com)!
+Working on tactile robotics, VLAs or deformable objects? Let's talk: reach me on [LinkedIn](https://www.linkedin.com/in/vitor-martins2001/).

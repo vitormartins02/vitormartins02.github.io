@@ -2,10 +2,9 @@
 # Format:  WHEN | STATUS | TITLE | DESCRIPTION (markdown allowed: **bold**, [links](https://...))
 # STATUS is: done, now or goal
 #
-2030 | goal | Lead a robotics research group | Build a lab on tactile and dexterous manipulation.
-2028 | goal | Research internship / postdoc | Work at a top robotics lab on robot learning.
-2027 | goal | Finish PhD | Thesis on tactile vision-language-action models for deformable objects.
-2026 | now | PhD in Robotics | **Your University**. Researching tactile sensing and VLA models.
-2025 | done | Teaching Assistant | Taught Robotics and Control UCs.
-2024 | done | MSc in Electrical & Computer Engineering | **Your University**. Thesis: *your thesis title*.
-2022 | done | BSc in Electrical Engineering | **Your University**.
+2029 | goal | PhD defense | Thesis on context-aware robot manipulation with touch and vision-language-action models.
+2025 – now | now | PhD in Electronics and Computer Engineering | **University of Minho**, BiRDLab/CMEMS. FCT PhD scholarship. Tactile sensing, VLAs and deformable object manipulation.
+2024 – 2025 | done | Research Fellow, INTEGRATOR project | **UMinho × MIT × Bosch** (FCT 2022.15668.MIT). Built a pain- and ergonomics-aware HRC workstation with reinforcement learning on a UR10e.
+2024 | done | Research Fellow, FAIR project | **UMinho** (FCT 2022.05844.PTDC). Learning from demonstration with Dynamic Movement Primitives and Xsens MVN motion capture.
+2022 – 2025 | done | MSc in Industrial Electronics and Computers Engineering | **University of Minho**. Control, Automation & Robotics; Power Electronics & Energy. Thesis: *Towards a Human-Sensitive Controller* (19/20).
+2019 – 2022 | done | BSc in Industrial Electronics and Computers Engineering | **University of Minho**.
