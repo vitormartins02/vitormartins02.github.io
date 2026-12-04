@@ -556,6 +556,15 @@
       margin-bottom: 0;
     }
 
+    .section-more {
+      margin-left: auto;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--icon-color-blue);
+      text-decoration: none;
+    }
+    .section-more:hover { text-decoration: underline; }
+
     .research-empty {
       padding: 12px 4px;
       font-size: 0.9rem;
@@ -943,6 +952,9 @@
     <header class="top-nav">
       <a class="nav-link active" href="index.html">Homepage</a>
       <a class="nav-link nav-link-lab" href="#news">News</a>
+      <a class="nav-link nav-link-lab" href="projects.html">Projects</a>
+      <a class="nav-link nav-link-lab" href="#publications">Publications</a>
+      <a class="nav-link nav-link-lab" href="#awards">Awards &amp; Grants</a>
     </header>
 
     <!-- HOME PAGE ---------------------------------------------------------->
@@ -1067,8 +1079,8 @@
             </div>
           </section>
 
-          <!-- Research highlight ------------------------------------------- -->
-          <section class="section">
+          <!-- Research & Projects ------------------------------------------ -->
+          <section class="section" id="projects">
             <div class="section-header">
               <span class="section-icon icon-purple" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1078,11 +1090,12 @@
                   <path d="M18 6a4 4 0 0 0-4 4 7 7 0 0 0-7 7c0-5 4-5 4-10.5a4.5 4.5 0 1 0-9 0 2.5 2.5 0 0 0 5 0C7 10 3 11 3 17c0 2.8 2.2 5 5 5h10"></path>
                 </svg>
               </span>
-              <span>Research Highlight</span>
+              <span>Research &amp; Projects</span>
+              <a class="section-more" href="projects.html">View all →</a>
             </div>
             <div class="section-card compact">
               <div class="project-slider" data-research-slider>
-                <p class="md-muted research-empty">Loading research highlights...</p>
+                <p class="md-muted research-empty">Loading projects...</p>
               </div>
               <p class="md-muted" style="margin:10px 4px 0;" data-research-instruction>
                 Update <code>content/research.md</code> (format: <code>1. Title</code>, optional <code>Media:</code>, description) and place matching files in <code>src/research</code> such as <code>1.png</code> or <code>2.mp4</code>.
@@ -1111,7 +1124,7 @@
           </section>
 
           <!-- Publications -------------------------------------------------- -->
-          <section class="section">
+          <section class="section" id="publications">
             <div class="section-header publication-header">
               <span class="section-icon icon-blue" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1166,7 +1179,7 @@
           </section>
 
           <!-- Grants & Awards ---------------------------------------------- -->
-          <section class="section">
+          <section class="section" id="awards">
             <div class="section-header">
               <span class="section-icon icon-yellow" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1422,6 +1435,7 @@
 
         if (!current) return;
         var trimmed = line.trim();
+        if (/^tags?:/i.test(trimmed)) return;
         if (/^media:/i.test(trimmed)) {
           current.media = trimmed.split(":").slice(1).join(":").trim();
           return;

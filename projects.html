@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Research &amp; Projects · Vitor Martins</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Research and side projects by Vitor Martins: robot learning, tactile sensing, human-robot collaboration." />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="src/logo.svg" />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card-bg: #ffffff;
+      --border-radius-xl: 14px;
+      --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.06);
+      --text-main: #141414;
+      --text-muted: #666666;
+      --icon-color-blue: #2563eb;
+      --icon-color-purple: #9b51e0;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      font-size: 0.88rem;
+    }
+    a { color: inherit; }
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+
+    /* Top navigation (same look as the homepage) */
+    .top-nav {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 28px;
+      font-size: 1rem;
+    }
+    .nav-link {
+      position: relative;
+      padding: 4px 0;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -4px;
+      height: 2px;
+      border-radius: 999px;
+      background: #b1b1b1;
+    }
+    .nav-link.active::after { background: #111; }
+
+    /* Header */
+    .page-header { margin: 0 0 18px; }
+    .page-header h1 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+      font-weight: 600;
+    }
+    .page-header h1 svg {
+      width: 26px; height: 26px;
+      color: var(--icon-color-purple);
+    }
+    .page-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Filter chips */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 20px;
+    }
+    .filter-chip {
+      font: inherit;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      background: var(--card-bg);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .filter-chip:hover { border-color: rgba(0, 0, 0, 0.25); }
+    .filter-chip.active {
+      background: #141414;
+      border-color: #141414;
+      color: #fff;
+    }
+
+    /* Card grid: 4 per row on wide screens, 3 on medium, fewer on small */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 1100px) { .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 800px)  { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px)  {
+      .project-grid { grid-template-columns: 1fr; }
+      .top-nav { justify-content: center; gap: 18px; }
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card-bg);
+      border-radius: var(--border-radius-xl);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(20, 20, 20, 0.05);
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
+    }
+    .project-media {
+      aspect-ratio: 16 / 9;
+      background: #d9d9d9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8a8a8a;
+      font-weight: 600;
+      overflow: hidden;
+    }
+    .project-media img,
+    .project-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .project-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 16px 16px;
+      flex: 1;
+    }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .project-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: var(--icon-color-blue);
+    }
+    .project-tag.side { background: #fff1e6; color: #c2540a; }
+    .project-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .project-title a { text-decoration: none; }
+    .project-title a:hover { text-decoration: underline; }
+    .project-description {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    .project-description p { margin: 0 0 6px; }
+    .project-description p:last-child { margin-bottom: 0; }
+    .project-link {
+      margin-top: auto;
+      padding-top: 4px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--icon-color-blue);
+      text-decoration: none;
+    }
+    .project-link:hover { text-decoration: underline; }
+    .md-muted { color: var(--text-muted); }
+
+    .footer-line {
+      margin: 36px 0 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #6b6b6b;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-nav">
+      <a class="nav-link" href="index.html">Homepage</a>
+      <a class="nav-link" href="index.html#news">News</a>
+      <a class="nav-link active" href="projects.html">Projects</a>
+      <a class="nav-link" href="index.html#publications">Publications</a>
+      <a class="nav-link" href="index.html#awards">Awards &amp; Grants</a>
+    </header>
+
+    <div class="page-header">
+      <h1>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15.236 22a3 3 0 0 0-2.2-5"></path>
+          <path d="M16 20a3 3 0 0 1 3-3h1a2 2 0 0 0 2-2v-2a4 4 0 0 0-4-4V4"></path>
+          <path d="M18 13h.01"></path>
+          <path d="M18 6a4 4 0 0 0-4 4 7 7 0 0 0-7 7c0-5 4-5 4-10.5a4.5 4.5 0 1 0-9 0 2.5 2.5 0 0 0 5 0C7 10 3 11 3 17c0 2.8 2.2 5 5 5h10"></path>
+        </svg>
+        Research &amp; Projects
+      </h1>
+      <p>Research work and side projects in robot learning, control and human-robot collaboration.</p>
+    </div>
+
+    <div class="filters" data-filters hidden></div>
+
+    <div class="project-grid" data-project-grid>
+      <p class="md-muted">Loading projects...</p>
+    </div>
+
+    <div class="footer-line">
+      © <span id="footer-year"></span> Vitor Martins · <a href="index.html">Back to homepage</a>
+    </div>
+  </div>
+
+  <script>
+    // Reads the same file as the homepage carousel: content/research.md
+    // Entry format:
+    //   N. Title            or   N. [Title](link)
+    //   Tags: Research, Side project      (optional)
+    //   Media: file.mp4                   (optional; otherwise src/research/N.(mp4|webm|png|jpg|gif|webp))
+    //   Description...
+    document.getElementById("footer-year").textContent = new Date().getFullYear();
+
+    function parseEntries(text) {
+      var entries = [];
+      var current = null;
+      text.replace(/^﻿/, "").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/).forEach(function (line) {
+        var m = line.match(/^\s*-?\s*(\d+)\.\s*(.+)$/);
+        if (m) {
+          if (current) entries.push(current);
+          var title = m[2].trim(), url = null;
+          var lm = title.match(/\[([^\]]+)\]\(([^)]+)\)/);
+          if (lm) { title = lm[1].trim(); url = lm[2].trim(); }
+          current = { index: m[1], title: title, url: url, tags: [], media: null, lines: [] };
+          return;
+        }
+        if (!current) return;
+        var t = line.trim();
+        if (/^media:/i.test(t)) { current.media = t.split(":").slice(1).join(":").trim(); return; }
+        if (/^tags?:/i.test(t)) {
+          current.tags = t.split(":").slice(1).join(":").split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+          return;
+        }
+        current.lines.push(line);
+      });
+      if (current) entries.push(current);
+      return entries.map(function (e) {
+        e.description = e.lines.join("\n").trim();
+        return e;
+      });
+    }
+
+    async function findMedia(entry) {
+      if (entry.media) {
+        var p = entry.media.replace(/^\.?\/*/, "");
+        var url = /^[a-z]+:\/\//i.test(p) ? p : "src/research/" + p;
+        return { url: url, video: /\.(mp4|webm)$/i.test(url) };
+      }
+      if (location.protocol === "file:") return null;
+      var exts = ["mp4", "webm", "png", "jpg", "jpeg", "gif", "webp"];
+      for (var i = 0; i < exts.length; i++) {
+        var candidate = "src/research/" + entry.index + "." + exts[i];
+        try {
+          var r = await fetch(candidate, { method: "HEAD" });
+          if (r.ok) return { url: candidate, video: /mp4|webm/.test(exts[i]) };
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+
+    function buildCard(entry, media) {
+      var card = el("article", "project-card");
+      card.dataset.tags = entry.tags.join("|").toLowerCase();
+
+      var mediaBox = el("div", "project-media");
+      if (media && media.video) {
+        var v = document.createElement("video");
+        v.src = media.url; v.autoplay = true; v.muted = true; v.loop = true; v.playsInline = true;
+        v.setAttribute("aria-label", entry.title);
+        mediaBox.appendChild(v);
+      } else if (media) {
+        var img = document.createElement("img");
+        img.src = media.url; img.alt = entry.title; img.loading = "lazy";
+        mediaBox.appendChild(img);
+      } else {
+        mediaBox.textContent = "Project " + entry.index;
+      }
+      card.appendChild(mediaBox);
+
+      var body = el("div", "project-body");
+      if (entry.tags.length) {
+        var tags = el("div", "project-tags");
+        entry.tags.forEach(function (t) {
+          tags.appendChild(el("span", "project-tag" + (/side/i.test(t) ? " side" : ""), t));
+        });
+        body.appendChild(tags);
+      }
+      var h = el("h2", "project-title");
+      if (entry.url) {
+        var a = el("a", null, entry.title);
+        a.href = entry.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+        h.appendChild(a);
+      } else {
+        h.textContent = entry.title;
+      }
+      body.appendChild(h);
+
+      if (entry.description) {
+        var d = el("div", "project-description");
+        d.innerHTML = typeof marked !== "undefined" ? marked.parse(entry.description) : "<p>" + entry.description + "</p>";
+        d.querySelectorAll("a[href^='http']").forEach(function (a) { a.target = "_blank"; a.rel = "noopener noreferrer"; });
+        body.appendChild(d);
+      }
+      if (entry.url) {
+        var more = el("a", "project-link", "Read more →");
+        more.href = entry.url; more.target = "_blank"; more.rel = "noopener noreferrer";
+        body.appendChild(more);
+      }
+      card.appendChild(body);
+      return card;
+    }
+
+    function buildFilters(entries, grid) {
+      var all = [];
+      entries.forEach(function (e) { e.tags.forEach(function (t) { if (all.indexOf(t) < 0) all.push(t); }); });
+      if (all.length < 2) return;
+      var box = document.querySelector("[data-filters]");
+      ["All"].concat(all).forEach(function (name, i) {
+        var b = el("button", "filter-chip" + (i === 0 ? " active" : ""), name);
+        b.type = "button";
+        b.addEventListener("click", function () {
+          box.querySelectorAll(".filter-chip").forEach(function (c) { c.classList.remove("active"); });
+          b.classList.add("active");
+          grid.querySelectorAll(".project-card").forEach(function (card) {
+            card.hidden = name !== "All" && card.dataset.tags.split("|").indexOf(name.toLowerCase()) < 0;
+          });
+        });
+        box.appendChild(b);
+      });
+      box.hidden = false;
+    }
+
+    (async function () {
+      var grid = document.querySelector("[data-project-grid]");
+      try {
+        var res = await fetch("content/research.md?ts=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error();
+        var entries = parseEntries(await res.text());
+        if (!entries.length) { grid.innerHTML = '<p class="md-muted">No projects yet.</p>'; return; }
+        var medias = await Promise.all(entries.map(findMedia));
+        grid.innerHTML = "";
+        entries.forEach(function (e, i) { grid.appendChild(buildCard(e, medias[i])); });
+        buildFilters(entries, grid);
+      } catch (e) {
+        grid.innerHTML = '<p class="md-muted">Unable to load projects right now.</p>';
+      }
+    })();
+  </script>
+</body>
+</html>
