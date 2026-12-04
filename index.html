@@ -733,9 +733,8 @@
     .cv-combined {
       display: flex;
       flex-wrap: nowrap;
-      width: fit-content;
-      max-width: 100%;
-      margin: 14px auto 0;
+      width: 100%;
+      margin: 14px 0 0;
       gap: 0;
       border-radius: 999px;
       background: #141414;
@@ -747,11 +746,18 @@
       box-shadow: 0 4px 10px rgba(0,0,0,0.18);
     }
     .cv-combined .cv-button {
+      flex: 1 1 auto;
+      min-width: 0;
+      justify-content: center;
+      gap: 4px;
       border-radius: 0;
       background: transparent;
-      padding: 7px 12px;
+      padding: 7px 6px;
+      font-size: 0.7rem;
+      letter-spacing: 0.01em;
       white-space: nowrap;
     }
+    .cv-combined .cv-button svg.cv-logo { width: 13px; height: 13px; flex: none; }
     .cv-combined .cv-button:hover {
       transform: none;
       box-shadow: none;
@@ -1037,12 +1043,6 @@
                 ORCID
               </a>
               <a class="cv-button" href="https://www.cienciavitae.pt/portal/en/611F-082B-B468" target="_blank" rel="noopener noreferrer" title="CV on CIÊNCIAVITAE">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <path d="M14 2v6h6"></path>
-                  <path d="M8 13h8"></path>
-                  <path d="M8 17h5"></path>
-                </svg>
                 CIÊNCIA<b>VITAE</b>
               </a>
             </div>
