@@ -728,6 +728,38 @@
       margin-top: 14px;
     }
     .cv-buttons .cv-button { margin-top: 0; }
+
+    /* ORCID + CIENCIAVITAE merged into one split pill */
+    .cv-combined {
+      display: flex;
+      flex-wrap: nowrap;
+      width: fit-content;
+      max-width: 100%;
+      margin: 14px auto 0;
+      gap: 0;
+      border-radius: 999px;
+      background: #141414;
+      overflow: hidden;
+      transition: box-shadow 0.12s ease-out, transform 0.12s ease-out;
+    }
+    .cv-combined:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+    .cv-combined .cv-button {
+      border-radius: 0;
+      background: transparent;
+      padding: 7px 12px;
+      white-space: nowrap;
+    }
+    .cv-combined .cv-button:hover {
+      transform: none;
+      box-shadow: none;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .cv-combined .cv-button + .cv-button {
+      border-left: 1px solid rgba(255, 255, 255, 0.25);
+    }
     .cv-button b { font-weight: 700; }
     .cv-button svg.cv-logo { width: 16px; height: 16px; }
 
@@ -994,7 +1026,7 @@
               </a>
             </div>
 
-            <div class="cv-buttons">
+            <div class="cv-buttons cv-combined" role="group" aria-label="Full CV">
               <a class="cv-button" href="https://orcid.org/0009-0004-1385-0984" target="_blank" rel="noopener noreferrer" title="CV on ORCID">
                 <svg class="cv-logo" viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="12" cy="12" r="11" fill="#A6CE39" stroke="none"></circle>
