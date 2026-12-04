@@ -8,8 +8,7 @@
 
   <!-- Optional Google font -->
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Favicon: add src/logo.png and it will be used -->
-  <link rel="icon" type="image/png" href="src/logo.png" />
+  <link rel="icon" type="image/svg+xml" href="src/logo.svg" />
 
   <style>
     :root {
@@ -700,6 +699,52 @@
       stroke-linejoin: round;
     }
 
+    /* Collapsible sections (News, Timeline) -------------------------------- */
+    .collapsible {
+      position: relative;
+      overflow: hidden;
+      max-height: var(--collapsed-height, 140px);
+      transition: max-height 0.35s ease;
+    }
+    .collapsible.expanded { max-height: none; }
+    .collapsible.can-expand:not(.expanded)::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 44px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0), var(--card-bg));
+      pointer-events: none;
+    }
+    .news-block {
+      padding: 4px 6px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .expand-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 6px auto 0;
+      padding: 4px 12px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--icon-color-blue);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .expand-toggle[hidden] { display: none; }
+    .expand-toggle:hover { background: rgba(37, 99, 235, 0.08); }
+    .expand-toggle svg {
+      width: 18px; height: 18px;
+      fill: none; stroke: currentColor; stroke-width: 2.2;
+      stroke-linecap: round; stroke-linejoin: round;
+      transition: transform 0.25s ease;
+    }
+    .expand-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
     /* Professional timeline ------------------------------------------------ */
     .timeline {
       list-style: none;
@@ -929,45 +974,6 @@
           </section>
 
 
-          <!-- News --------------------------------------------------------- -->
-          <section class="section">
-            <div class="section-header">
-              <span class="section-icon icon-red" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"></path>
-                </svg>
-              </span>
-              <span>News</span>
-            </div>
-            <div class="section-card tight-card">
-              <div class="vertical-scroll-block md-block" data-md="news.md">
-                <p class="md-muted">(Create <code>content/news.md</code> to show news.)</p>
-              </div>
-            </div>
-          </section>
-
-          <!-- Professional timeline ---------------------------------------- -->
-          <section class="section" id="timeline">
-            <div class="section-header">
-              <span class="section-icon icon-orange" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.33 2q2 0 3.67-.8a1 1 0 0 1 1.4.9v9.8a1 1 0 0 1-.4.8A6 6 0 0 1 16.33 16C14 16 12 14 9 14a6 6 0 0 0-5 1.2"></path>
-                </svg>
-              </span>
-              <span>Professional Timeline &amp; Goals</span>
-            </div>
-            <div class="section-card">
-              <ol class="timeline" data-timeline>
-                <li class="md-muted">(Edit <code>content/timeline.md</code> to build your timeline.)</li>
-              </ol>
-              <div class="timeline-legend" aria-hidden="true">
-                <span><i class="legend-dot" style="background:var(--accent-green)"></i>Done</span>
-                <span><i class="legend-dot" style="background:var(--accent)"></i>Now</span>
-                <span><i class="legend-dot" style="border:2px solid var(--icon-color-blue);width:9px;height:9px;box-sizing:border-box"></i>Goal</span>
-              </div>
-            </div>
-          </section>
-
           <!-- Research highlight ------------------------------------------- -->
           <section class="section">
             <div class="section-header">
@@ -988,6 +994,51 @@
               <p class="md-muted" style="margin:10px 4px 0;" data-research-instruction>
                 Update <code>content/research.md</code> (format: <code>1. Title</code>, optional <code>Media:</code>, description) and place matching files in <code>src/research</code> such as <code>1.png</code> or <code>2.mp4</code>.
               </p>
+            </div>
+          </section>
+
+          <!-- News --------------------------------------------------------- -->
+          <section class="section">
+            <div class="section-header">
+              <span class="section-icon icon-red" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"></path>
+                </svg>
+              </span>
+              <span>News</span>
+            </div>
+            <div class="section-card tight-card">
+              <div class="collapsible" data-collapsible style="--collapsed-height:118px">
+                <div class="md-block news-block" data-md="news.md">
+                <p class="md-muted">(Create <code>content/news.md</code> to show news.)</p>
+                </div>
+              </div>
+              <button class="expand-toggle" type="button" aria-expanded="false" hidden><span>Show all news</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            </div>
+          </section>
+
+          <!-- Professional timeline ---------------------------------------- -->
+          <section class="section" id="timeline">
+            <div class="section-header">
+              <span class="section-icon icon-orange" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.33 2q2 0 3.67-.8a1 1 0 0 1 1.4.9v9.8a1 1 0 0 1-.4.8A6 6 0 0 1 16.33 16C14 16 12 14 9 14a6 6 0 0 0-5 1.2"></path>
+                </svg>
+              </span>
+              <span>Professional Timeline &amp; Goals</span>
+            </div>
+            <div class="section-card">
+              <div class="collapsible" data-collapsible style="--collapsed-height:150px">
+              <ol class="timeline" data-timeline>
+                <li class="md-muted">(Edit <code>content/timeline.md</code> to build your timeline.)</li>
+              </ol>
+              </div>
+              <button class="expand-toggle" type="button" aria-expanded="false" hidden><span>Show full timeline</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="timeline-legend" aria-hidden="true">
+                <span><i class="legend-dot" style="background:var(--accent-green)"></i>Done</span>
+                <span><i class="legend-dot" style="background:var(--accent)"></i>Now</span>
+                <span><i class="legend-dot" style="border:2px solid var(--icon-color-blue);width:9px;height:9px;box-sizing:border-box"></i>Goal</span>
+              </div>
             </div>
           </section>
 
@@ -1578,6 +1629,35 @@
       initPublicationTabs();
       loadResearchHighlights();
     });
+  </script>
+  <script>
+    // Collapsible sections: show the arrow only when content is taller than the limit.
+    (function () {
+      document.querySelectorAll("[data-collapsible]").forEach(function (box) {
+        var btn = box.nextElementSibling;
+        if (!btn || !btn.classList.contains("expand-toggle")) return;
+        var label = btn.querySelector("span");
+        var closedText = label.textContent;
+        function check() {
+          var limit = parseFloat(getComputedStyle(box).getPropertyValue("--collapsed-height")) || 140;
+          var tooTall = box.scrollHeight > limit + 8;
+          box.classList.toggle("can-expand", tooTall);
+          btn.hidden = !tooTall && !box.classList.contains("expanded");
+        }
+        btn.addEventListener("click", function () {
+          var open = box.classList.toggle("expanded");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          label.textContent = open ? "Show less" : closedText;
+          if (!open) box.closest("section").scrollIntoView({ block: "nearest", behavior: "smooth" });
+        });
+        if (window.ResizeObserver) {
+          new ResizeObserver(check).observe(box.firstElementChild);
+        }
+        new MutationObserver(check).observe(box, { childList: true, subtree: true });
+        window.addEventListener("load", check);
+        check();
+      });
+    })();
   </script>
 </body>
 </html>
