@@ -395,14 +395,32 @@
       color: #6b6b6b;
     }
 
-.sidebar-counter {
-  margin-top: 10px;
-  text-align: center;
-}
-.sidebar-counter img {
-  height: 20px;
-  vertical-align: middle;
-}
+    .visitor-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: fit-content;
+      margin: 10px auto 0;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #fafafa;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      color: var(--text-muted, #6b6b6b);
+      font-size: 0.78rem;
+      line-height: 1.2;
+    }
+    .visitor-pill[hidden] { display: none; }
+    .visitor-pill svg {
+      width: 14px; height: 14px;
+      fill: none; stroke: var(--icon-color-blue); stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .visitor-count {
+      font-weight: 600;
+      color: var(--text-main, #111);
+      font-variant-numeric: tabular-nums;
+    }
 
 .footer-counter {
   display: inline-flex;
@@ -965,8 +983,13 @@
               </svg>
               Full CV (ORCID)
             </a>
-            <div class="sidebar-counter">
-              <img src="https://visitor-badge.laobi.icu/badge?page_id=vitormartins02.github.io&left_text=views&left_color=%23555555&right_color=%232563eb" alt="Page views" loading="lazy" />
+            <div class="visitor-pill" data-visitor-counter hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span class="visitor-count" data-visitor-count>–</span>
+              <span class="visitor-label">unique visitors</span>
             </div>
           </div>
 
@@ -1680,6 +1703,26 @@
         window.addEventListener("load", check);
         check();
       });
+    })();
+  </script>
+  <script>
+    // Unique visitor counter: each browser is counted once (remembered in localStorage).
+    (function () {
+      var box = document.querySelector("[data-visitor-counter]");
+      if (!box) return;
+      var api = "https://abacus.jasoncameron.dev/";
+      var key = "vitormartins02-github-io/visitors";
+      var seen = false;
+      try { seen = localStorage.getItem("vm-visited") === "1"; } catch (e) {}
+      fetch(api + (seen ? "get/" : "hit/") + key)
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (d) {
+          if (typeof d.value !== "number") return;
+          try { localStorage.setItem("vm-visited", "1"); } catch (e) {}
+          box.querySelector("[data-visitor-count]").textContent = d.value.toLocaleString("en-US");
+          box.hidden = false;
+        })
+        .catch(function () { /* counter unavailable: keep it hidden */ });
     })();
   </script>
 </body>
